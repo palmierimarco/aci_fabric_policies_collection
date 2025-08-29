@@ -1,0 +1,36 @@
+---
+# copy&paste this section and modify node id
+# if vPC policy is not needed comment 'vPC_name' key
+#
+#  - name: 'Leaf_xxx-yyy_LeafProf'
+#    id_from: xxx
+#    id_to: yyy
+#    swsel: 'Leaf_xxx-yyy_SwSel'
+#    node_blk: 'node_blk_xxx-yyy'
+#    intprof: 'Leaf_xxx-yyy_IntProf'
+#    vPC_name: 'Leaf_xxx-yyy_vPC'
+
+leaf_prof:
+  - name: 'Leaf-107_LeafProf'
+    id_from: 107
+    id_to: 107
+    swsel: 'Leaf-107_SwSel'
+    node_blk: 'node_blk_107'
+    intprof: 'Leaf-107_IntProf'
+
+  - name: 'Leaf-108_LeafProf'
+    id_from: 108
+    id_to: 108
+    swsel: 'Leaf-108_SwSel'
+    node_blk: 'node_blk_108'
+    intprof: 'Leaf-108_IntProf'
+    
+  - name: 'Leaf-107-108_LeafProf'
+    id_from: 107
+    id_to: 108
+    swsel: 'Leaf-107-108_SwSel'
+    node_blk: 'node_blk_107-108'
+    intprof: 'Leaf-107-108_IntProf'
+    vPC_name: 'Leaf-107-108_vPC'
+    
+#------------------------------------------

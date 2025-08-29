@@ -1,0 +1,13 @@
+---
+NODES:
+  - name: RM-B2-LEAF-713
+    sn: FDO24421C12
+    node_id: 713
+    pod_id: 3
+    role: leaf
+
+  - name: RM-B2-LEAF-714
+    sn: FDO24421BWB
+    node_id: 714
+    pod_id: 3
+    role: leaf

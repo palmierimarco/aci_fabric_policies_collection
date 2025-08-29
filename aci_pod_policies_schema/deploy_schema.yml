@@ -1,0 +1,37 @@
+---
+- name: "PLAY: CONFIGURATION POD POLICIES"
+  hosts: apic
+  connection: local
+  gather_facts: false
+  vars:
+    apic_info: &apic_info
+      host: "{{ inventory_hostname }}"
+      username: "{{ username }}"
+      password: "{{ password }}"
+      validate_certs: false
+  vars_files:
+    - vars_schema.yml
+
+  tasks:
+
+    - name: CREATING DATE AND TIME POLICY
+      cisco.aci.aci_rest:
+        <<: *apic_info
+        method: post
+        path: /api/mo/uni.json
+        content: "{{ lookup('template', './json/pod-date-time-PolGrp.json') }}"
+
+    - name: CREATING POD POLICY GROUP
+      cisco.aci.aci_rest:
+        <<: *apic_info
+        method: post
+        path: /api/mo/uni.json
+        content: "{{ lookup('template', './json/pod-PodPolGrp.json') }}"
+
+
+    - name: CREATING POD POLICY PROFILE
+      cisco.aci.aci_rest:
+        <<: *apic_info
+        method: post
+        path: /api/mo/uni.json
+        content: "{{ lookup('template', './json/pod-PodPolProf.json') }}"
